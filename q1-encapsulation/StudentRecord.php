@@ -49,7 +49,7 @@ class StudentRecord
     {
         return count($this->scores);
     }
-    public function getAverageScore(): float
+    public function getAverage(): float
     {
         if (count($this->scores) === 0) {
             return 0.0;
