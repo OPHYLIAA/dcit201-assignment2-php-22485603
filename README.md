@@ -38,3 +38,6 @@ Answer:
 - $studentId is safe to show but it must never change so public readonly fits
 - $scores must be validated so outside code must go through addScore(). That's why it is private
 
+Question 2:
+Fatal error: Cannot override final method Product::getSku() in C:\Users\PC\Documents\GitHub\dcit201-assignment2-php-22485603\q2-inheritance\FoodItem.php on line 25
+SmartPhone can use $this->name because it is protected, which means the class and its children can use it. $sku is private to Product, so children must call getSku(). And getSku() is final, so no child may override it.
