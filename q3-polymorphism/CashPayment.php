@@ -1,5 +1,5 @@
 <?php
-declare(strict_types=1)
+declare(strict_types=1);
 // Name: Boabeng Ophelia
 // Student ID: 22485603
 // Question 3: Polymorphism (CashPayment)
