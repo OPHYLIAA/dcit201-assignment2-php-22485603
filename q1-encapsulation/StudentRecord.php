@@ -27,4 +27,32 @@ class StudentRecord
     {
         return $this->name;
     }
+    public function addScore(string $courseCode, float $score): bool
+    {
+        if (!preg_match('/^[A-Z]{4} [0-9]{3}$/', $courseCode)) {
+            return false;
+        }
+        if ($score < 0 || $score > 100) {
+            return false;
+        }
+        if (array_key_exists($courseCode, $this->scores)) {
+            return false;
+        }
+        $this->scores[$courseCode] = $score;
+        return true;
+    }
+    public function getScore(string $courseCode): ?float
+    {
+        return $this->scores[$courseCode] ?? null;
+    }
+    public function getCourseCount(): int
+    {
+        return count($this->scores);
+    }
+    public function getAverageScore(): float
+    {
+        if (count($this->scores) === 0) {
+            return 0.0;
+        }
+        return round(array_sum($this->scores) / count($this->scores), 2);
 }
