@@ -7,7 +7,7 @@ class Product
 {
     public function __construct(
         protected string $name,
-        protected float $price
+        protected float $price,
         private string $sku
     ) {
 }
