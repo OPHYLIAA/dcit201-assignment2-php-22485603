@@ -3,8 +3,8 @@ Name: Boabeng Ophelia
 Student ID: 22485603
 Repository link: https://github.com/OPHYLIAA/dcit201-assignment2-php-22485603
 Question 1: Encapsulation
-How to run: cd q1-encapsulation, then php index.php
-Output:
+- How to run: cd q1-encapsulation, then php index.php
+- Output:
 ```
 Name (trimmed): [Boabeng Ophelia]
 Student ID: 22485603
@@ -38,6 +38,44 @@ Answer:
 - $studentId is safe to show but it must never change so public readonly fits
 - $scores must be validated so outside code must go through addScore(). That's why it is private
 
-Question 2:
-Fatal error: Cannot override final method Product::getSku() in C:\Users\PC\Documents\GitHub\dcit201-assignment2-php-22485603\q2-inheritance\FoodItem.php on line 25
-SmartPhone can use $this->name because it is protected, which means the class and its children can use it. $sku is private to Product, so children must call getSku(). And getSku() is final, so no child may override it.
+Question 2:Inheriance
+- Fatal error: Cannot override final method Product::getSku() in C:\Users\PC\Documents\GitHub\dcit201-assignment2-php-22485603\q2-inheritance\FoodItem.php on line 25
+- SmartPhone can use $this->name because it is protected, which means the class and its children can use it. $sku is private to Product, so children must call getSku(). And getSku() is final, so no child may override it.
+- How to run: cd q2-inheritance, then php index.php
+- Output:
+```
+--- Summaries ---
+Jasmine Rice 5kg (FD-001) - GHS 120.00- Expires: 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 15.50- Expires: 2026-11-01
+Bluetooth Speaker (EL-001) - GHS 250.00 - Warranty: 12 months
+Galaxy A15 (EL-002) - GHS 2,200.00 - Warranty: 24 months - Storage: 128 GB
+
+---Expiry check (today is 2026-12-28)---
+Rice expired? no
+Milk expired? yes
+
+--- Discount of 10 percent on the phone ---
+Galaxy A15 (EL-002) - GHS 1,980.00 - Warranty: 24 months - Storage: 128 GB
+
+--- Inheritance checks ---
+Phone instanceof SmartPhone:yes
+Phone instanceof ElectronicItem:yes
+Phone instanceof Product:yes
+Parent of SmartPhone:ElectronicItem
+Parent of ElectronicItem:Product
+```
+
+Question 3:Polymorphism
+- checkout() calls getName() and getFee() on whatever object it receives, and each class has its own version, so the same code gives a different result for each object. For a gift voucher, you would only add one new class, GiftVoucher implements PaymentMethod. You would not change checkout() or any of the other four classes.
+- How to run: cd q3-polymorphism, then php index.php
+- Output:
+```
+Amount: GHS 200.00 - Method: Mobile Money (MTN) - Fee: GHS 2.00 - Total: GHS 202.00
+Amount: GHS 200.00 - Method: Card ending1234 - Fee: GHS 5.00 - Total: GHS 205.00
+Amount: GHS 200.00 - Method: Cash - Fee: GHS 0.00 - Total: GHS 200.00
+Amount: GHS 200.00 - Method: Bank Transfer (GCB Bank) - Fee: GHS 3.50 - Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+Invalid mobile money number rejected: Phone number must be 10 digits starting with 0
+```
