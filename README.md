@@ -79,3 +79,49 @@ Total of all fees: GHS 10.50
 
 Invalid mobile money number rejected: Phone number must be 10 digits starting with 0
 ```
+Question 4: Abstraction
+- How to run: cd q4-abstraction, the php index.php
+- Output
+```
+  --- CSV ---
+name,id,score
+Ama Mensah,22485601,85
+Kofi Boateng,22485602,72
+Boabeng Ophelia,22485603,91
+Total records: 3 - Generated on 2026-12-29
+
+--- Markdown ---
+# Lab Scores
+
+| name | id | score |
+| --- | --- | --- |
+| Ama Mensah | 22485601 | 85 |
+| Kofi Boateng | 22485602 | 72 |
+| Boabeng Ophelia | 22485603 | 91 |
+Total records: 3 - Generated on 2026-12-29
+
+Saved: output/lab-scores.csv
+Saved: output/lab-scores.md
+
+Cannot instantiate ReportExporter: Cannot instantiate abstract class ReportExporter
+```
+Answer:
+- export() is final because the order of the steps (header, then rows,then footer) must be the same for every supporter so no child class is allowed to change it
+- ## Question 4: Abstraction
+
+How to run: cd q4-abstraction, then php index.php
+
+The exported files are saved in the q4-abstraction/output folder (lab-scores.csv and lab-scores.md).
+
+Output:
+```
+(paste the contents of q4-abstraction/output.txt here)
+```
+
+Answer:
+
+- export() is final because the order of the steps (header, then rows, then footer) must be the same for every exporter, so no child class is allowed to change it.
+- formatHeader() and formatRow() are abstract because CSV and Markdown format these parts differently, so each child class must write its own version.
+- The interface (Exportable) lists what every exporter must be able to do: export() and getFileExtension(). It only gives the promise, with no code.
+- The abstract class (ReportExporter) holds the shared steps and data, such as the title, the date and the export() recipe, and leaves gaps (the abstract methods) for the child classes to fill in. It cannot be instantiated.
+- The trait (Timestampable) is a reusable piece of code, the stamp() method, that is copied into the class that uses it. It shares behaviour without inheritance.
